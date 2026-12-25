@@ -2,6 +2,8 @@
 
 CSC337 Advanced Web Technologies, Lab Final. Awais Ali Asad, FA23-BCS-022.
 
+Live site: https://fa23-bcs-022-rooms.vercel.app ([health check](https://fa23-bcs-022-rooms.vercel.app/api/health))
+
 Variant 2 (last digit 2, and 2 mod 4 = 2): **Study room / Booking**. A booking that overlaps another
 one in the same room returns 409.
 
