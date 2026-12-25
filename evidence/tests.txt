@@ -1,0 +1,29 @@
+
+> campus-booking@1.0.0 test
+> npm run test:unit && npm run test:e2e
+
+
+> campus-booking@1.0.0 test:unit
+> jest --verbose
+
+PASS __tests__/BookingForm.test.tsx
+  ✓ shows a validation message and does not submit when the form is empty (49 ms)
+
+PASS __tests__/ResourceCard.test.tsx
+  ✓ shows whether the room can be booked (5 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.334 s, estimated 1 s
+Ran all test suites.
+
+> campus-booking@1.0.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+  ✓  1 e2e/booking.spec.ts:3:1 › student1 logs in, books a room, and is told when the slot overlaps (638ms)
+
+  1 passed (10.4s)
