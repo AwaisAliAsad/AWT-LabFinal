@@ -18,6 +18,7 @@ npm run dev                  # site on http://localhost:3000, in a second termin
 ```
 
 Test users: `student1` / `pass1234` and `staff1` / `pass1234`.
+Extra students, same password: `awais`, `ayesha`, `arsalan`, `asjad`, `ahsan`.
 
 `npm test` runs the Jest component tests and the Playwright test. Playwright uses the installed Google Chrome.
 

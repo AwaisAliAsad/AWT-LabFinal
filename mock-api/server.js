@@ -10,10 +10,13 @@ const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString("he
 const TIME_ZONE = "Asia/Karachi";
 const STATUSES = ["pending", "approved", "completed"];
 
-// Test accounts given in the exam paper.
+// Test accounts: student1 and staff1 come from the exam paper, the rest are extra students.
 const users = [
   { id: "u1", username: "student1", password: "pass1234", role: "student" },
   { id: "u2", username: "staff1", password: "pass1234", role: "staff" },
+  ...["awais", "ayesha", "arsalan", "asjad", "ahsan"].map((username, i) => ({
+    id: `u${i + 3}`, username, password: "pass1234", role: "student",
+  })),
 ];
 
 const resources = [
