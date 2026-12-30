@@ -20,12 +20,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Providers>
           <header className="border-b border-line">
-            <nav aria-label="Main" className="shell flex flex-wrap items-center gap-x-7 gap-y-1 py-3 font-medium">
+            <nav aria-label="Main" className="shell flex flex-wrap items-center gap-x-4 gap-y-1 py-3 font-medium">
               <Link href="/" className="mr-auto flex items-center gap-2.5 py-2 text-lg font-bold tracking-tight">
                 <img src="/icon.svg" alt="" width={28} height={28} />
                 Campus Study Rooms
               </Link>
-              <NavLinks />
+              <div className="flex gap-x-5 sm:gap-x-7"><NavLinks /></div>
             </nav>
           </header>
           <main className="flex-1">{children}</main>
