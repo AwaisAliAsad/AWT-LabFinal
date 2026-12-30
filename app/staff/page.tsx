@@ -24,9 +24,10 @@ export default async function StaffPage() {
   log.info({ count: data.length }, "staff bookings loaded");
 
   return (
-    <>
-      <h1 className="page-title mb-8">All bookings</h1>
+    <div className="page">
+      <h1 className="page-title mb-3">All bookings</h1>
+      <p className="mb-8 text-lg text-muted">Approve new bookings, then mark them completed after the slot has passed.</p>
       <StaffTable bookings={data} />
-    </>
+    </div>
   );
 }

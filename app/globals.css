@@ -1,22 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #17302b;
-  --color-muted: #566a65;
-  --color-line: #d5dedb;
-  --color-brand: #0b6b57;
-  --color-brand-dark: #084f40;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #14203a;
+  --color-muted: #55607a;
+  --color-line: #d9dfea;
+  --color-paper: #f4f6fa;
+  --color-brand: #1f419b;
+  --color-brand-dark: #132b69;
+  --color-taken: #f2b84b;
 }
 
 @layer base {
-  body { @apply flex min-h-screen flex-col bg-white text-ink; }
+  body { @apply flex min-h-screen flex-col bg-white text-ink antialiased; }
+  h1, h2, h3 { @apply text-balance; }
   a, button, input, select { @apply outline-offset-2 focus-visible:outline-2 focus-visible:outline-brand; }
 }
 
 @layer components {
-  .btn { @apply inline-block cursor-pointer rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60; }
-  .btn-outline { @apply inline-block rounded-md border border-line px-4 py-2 font-medium hover:border-brand; }
-  .field { @apply mt-1 block w-full rounded-md border border-line bg-white px-3 py-2; }
+  .shell, .page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .page { @apply py-10 sm:py-14; }
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-default disabled:opacity-60; }
+  .btn-outline { @apply inline-flex min-h-12 items-center justify-center rounded-md border border-line bg-white px-5 font-semibold transition-colors hover:border-brand hover:text-brand; }
+  .field { @apply mt-1.5 block min-h-12 w-full rounded-md border border-[#b9c3d6] bg-white px-3; }
+  .panel { @apply rounded-xl border border-line bg-white p-6; }
   .alert { @apply rounded-md border border-red-300 bg-red-50 px-4 py-3 text-red-900; }
-  .page-title { @apply text-3xl font-semibold tracking-tight; }
+  .page-title { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
+  .section-title { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
 }

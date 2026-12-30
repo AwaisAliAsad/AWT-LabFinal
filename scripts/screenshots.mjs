@@ -27,7 +27,8 @@ async function session(username) {
 }
 
 const guest = await session();
-await guest.open("/", "01-home");
+await guest.open("/", "12-home-full");
+await guest.page.screenshot({ path: `${out}/01-home.png` });
 await guest.open("/resources", "02-rooms");
 await guest.open("/resources?q=library", "03-search");
 await guest.open("/resources/room-1", "04-room-detail");

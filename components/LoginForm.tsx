@@ -43,7 +43,7 @@ export default function LoginForm() {
         <input name="password" type="password" required autoComplete="current-password" className="field font-normal" />
       </label>
       {error && <p role="alert" className="alert">{error}</p>}
-      <button disabled={busy} className="btn">{busy ? "Logging in…" : "Log in"}</button>
+      <button disabled={busy} className="btn w-full">{busy ? "Logging in…" : "Log in"}</button>
     </form>
   );
 }

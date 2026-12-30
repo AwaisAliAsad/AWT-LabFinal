@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import Availability from "@/components/Availability";
+import RoomPlan from "@/components/RoomPlan";
 import { ApiError, apiFetch, type ResourcePage } from "@/lib/api";
 import type { Resource } from "@/lib/types";
 
@@ -41,21 +42,26 @@ export default async function ResourcePage({ params }: Props) {
     ["Opening hours", `${room.opensAt} to ${room.closesAt}`],
   ];
   return (
-    <>
+    <div className="page">
       <Link href="/resources" className="text-brand underline">All rooms</Link>
-      <h1 className="page-title mt-4 mb-3">{room.name}</h1>
-      <Availability available={room.available} />
-      <dl className="my-8 max-w-md divide-y divide-line border-y border-line">
-        {details.map(([term, value]) => (
-          <div key={term} className="flex justify-between py-3">
-            <dt className="text-muted">{term}</dt>
-            <dd className="font-medium">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      {room.available
-        ? <Link href={`/dashboard?resourceId=${room.id}`} className="btn">Book this room</Link>
-        : <p>This room cannot be booked right now.</p>}
-    </>
+      <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div className="rounded-xl bg-brand-dark p-8 text-white sm:p-14"><RoomPlan seats={room.capacity} className="w-full" /></div>
+        <div>
+          <h1 className="page-title mb-4">{room.name}</h1>
+          <Availability available={room.available} />
+          <dl className="my-8 divide-y divide-line border-y border-line">
+            {details.map(([term, value]) => (
+              <div key={term} className="flex justify-between py-3">
+                <dt className="text-muted">{term}</dt>
+                <dd className="font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {room.available
+            ? <Link href={`/dashboard?resourceId=${room.id}`} className="btn">Book this room</Link>
+            : <p>This room cannot be booked right now.</p>}
+        </div>
+      </div>
+    </div>
   );
 }

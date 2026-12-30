@@ -29,6 +29,7 @@ Extra students, same password: `awais`, `ayesha`, `arsalan`, `asjad`, `ahsan`.
 | Q1 Rendering | `app/`, `DECISIONS.md` |
 | Q2a TanStack Query | `lib/useBookings.ts`, `components/BookingForm.tsx`, `components/BookingList.tsx` |
 | Q2b NextAuth | `lib/auth.ts`, `middleware.ts`, server role checks in `lib/route.ts` and `app/staff/page.tsx` |
+| Design | `app/globals.css`, `components/RoomPlan.tsx` (plan drawn from the seat count), `components/DayBar.tsx` (slot within opening hours) |
 | Q3 Tests | `__tests__/`, `e2e/`, `evidence/tests.png` |
 | Q4 Health and logs | `app/api/health/route.ts`, `lib/logger.ts`, `evidence/logs.txt` |
 

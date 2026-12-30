@@ -55,7 +55,7 @@ export default function BookingForm({ rooms, initialRoomId = "", pending, error,
         </label>
       </div>
       {message && <p role="alert" className="alert">{message}</p>}
-      <button disabled={pending} className="btn">{pending ? "Booking…" : "Book room"}</button>
+      <button disabled={pending} className="btn w-full">{pending ? "Booking…" : "Book room"}</button>
     </form>
   );
 }

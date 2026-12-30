@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import type { Booking, BookingStatus } from "@/lib/types";
+import StatusBadge from "./StatusBadge";
 
 const NEXT: Record<BookingStatus, { status: BookingStatus; label: string } | null> = {
   pending: { status: "approved", label: "Approve" },
@@ -28,22 +29,22 @@ export default function StaffTable({ bookings }: { bookings: Booking[] }) {
   return (
     <>
       {change.error && <p role="alert" className="alert mb-4">{change.error.message}</p>}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-2xl text-left">
-          <thead className="border-b border-line text-muted">
-            <tr>{["Room", "Student", "Date", "Time", "Status", "Action"].map((h) => <th key={h} className="py-2 pr-4 font-medium">{h}</th>)}</tr>
+          <thead className="border-b border-line bg-paper text-muted">
+            <tr>{["Room", "Student", "Date", "Time", "Status", "Action"].map((h) => <th key={h} className="px-5 py-3 font-semibold">{h}</th>)}</tr>
           </thead>
           <tbody className="divide-y divide-line">
             {bookings.map((b) => {
               const next = NEXT[b.status];
               return (
                 <tr key={b.id}>
-                  <td className="py-3 pr-4 font-medium">{b.resourceName}</td>
-                  <td className="pr-4">{b.username}</td>
-                  <td className="pr-4">{b.date}</td>
-                  <td className="pr-4">{b.startTime} to {b.endTime}</td>
-                  <td className="pr-4">{b.status}</td>
-                  <td>
+                  <td className="px-5 py-4 font-bold">{b.resourceName}</td>
+                  <td className="px-5">{b.username}</td>
+                  <td className="px-5">{b.date}</td>
+                  <td className="px-5">{b.startTime} to {b.endTime}</td>
+                  <td className="px-5"><StatusBadge status={b.status} /></td>
+                  <td className="px-5 py-2">
                     {next && (
                       <button className="btn" disabled={change.isPending}
                         onClick={() => change.mutate({ id: b.id, status: next.status })}>{next.label}</button>

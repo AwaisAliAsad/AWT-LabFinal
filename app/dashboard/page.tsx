@@ -22,12 +22,12 @@ export default async function DashboardPage({ searchParams }: Props) {
     // The form shows a message when there are no rooms to choose from.
   }
   return (
-    <>
+    <div className="page">
       <h1 className="page-title mb-8">My bookings</h1>
       <Dashboard
         rooms={rooms.filter((room) => room.available)}
         initialRoomId={typeof resourceId === "string" ? resourceId : ""}
       />
-    </>
+    </div>
   );
 }

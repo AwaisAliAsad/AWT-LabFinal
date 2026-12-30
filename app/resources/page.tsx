@@ -24,9 +24,10 @@ export default async function ResourcesPage({ searchParams }: Props) {
   );
 
   return (
-    <>
+    <div className="page">
       <h1 className="page-title">Study rooms</h1>
-      <form action="/resources" role="search" className="mt-6 flex max-w-lg items-end gap-3">
+      <p className="mt-3 text-lg text-muted">Each plan shows the real number of seats. Choose a room to see its details.</p>
+      <form action="/resources" role="search" className="mt-8 flex max-w-xl items-end gap-3">
         <label className="flex-1 font-medium">
           Room or building
           <input key={q} type="search" name="q" defaultValue={q} className="field font-normal" />
@@ -40,18 +41,18 @@ export default async function ResourcesPage({ searchParams }: Props) {
           <Link href="/resources" className="text-brand underline">Show all rooms</Link>
         </p>
       ) : (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((room) => <li key={room.id}><ResourceCard resource={room} /></li>)}
         </ul>
       )}
 
       {data.length > 0 && meta.totalPages > 1 && (
-        <nav aria-label="Pages" className="mt-8 flex items-center gap-4">
+        <nav aria-label="Pages" className="mt-10 flex items-center gap-4">
           {page > 1 && <Link href={link(page - 1)} className="btn-outline">Previous</Link>}
           <span>Page {meta.page} of {meta.totalPages}</span>
           {page < meta.totalPages && <Link href={link(page + 1)} className="btn-outline">Next</Link>}
         </nav>
       )}
-    </>
+    </div>
   );
 }
